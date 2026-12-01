@@ -1,0 +1,47 @@
+{
+  "_note": "EXAMPLE prices only. Replace every value with your real prices before going live.",
+  "currency": "INR",
+  "services": [
+    {
+      "id": "social_media",
+      "name": "Social Media Management",
+      "tiers": {
+        "basic":    { "monthly_price": 15000, "includes": "12 posts per month on 2 platforms" },
+        "standard": { "monthly_price": 30000, "includes": "20 posts, reels and ad management" },
+        "premium":  { "monthly_price": 60000, "includes": "full content calendar, reels, ads and monthly reporting" }
+      }
+    },
+    {
+      "id": "seo",
+      "name": "SEO",
+      "tiers": {
+        "basic":    { "monthly_price": 12000, "includes": "on-page SEO for up to 10 pages" },
+        "standard": { "monthly_price": 25000, "includes": "on-page, content and link building" },
+        "premium":  { "monthly_price": 50000, "includes": "full SEO strategy with weekly reports" }
+      }
+    },
+    {
+      "id": "paid_ads",
+      "name": "Google and Meta Ads",
+      "tiers": {
+        "basic":    { "monthly_price": 10000, "includes": "campaign setup and monitoring, one platform" },
+        "standard": { "monthly_price": 20000, "includes": "both platforms with weekly optimisation" },
+        "premium":  { "monthly_price": 40000, "includes": "full funnel campaigns with retargeting" }
+      }
+    },
+    {
+      "id": "website",
+      "name": "Website Design",
+      "tiers": {
+        "basic":    { "one_time_price": 25000, "includes": "up to 5 pages" },
+        "standard": { "one_time_price": 60000, "includes": "up to 12 pages with SEO setup" },
+        "premium":  { "one_time_price": 120000, "includes": "custom design with e-commerce or booking" }
+      }
+    }
+  ],
+  "addons": [
+    { "id": "video_editing", "name": "Video editing (4 videos per month)", "monthly_price": 8000 },
+    { "id": "content_writing", "name": "Blog and content writing (4 articles)", "monthly_price": 6000 }
+  ],
+  "contract_discounts": { "3": 0.05, "6": 0.10, "12": 0.15 }
+}

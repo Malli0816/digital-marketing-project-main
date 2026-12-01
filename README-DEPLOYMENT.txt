@@ -52,7 +52,9 @@ Back on the VM, extract the website:
 
     cd /home/azureuser
     unzip -o digital-marketing-website.zip -d digital-marketing-website
-    sudo cp -r digital-marketing-website/index.html digital-marketing-website/about.html digital-marketing-website/services.html digital-marketing-website/contact.html digital-marketing-website/assets /var/www/digital-marketing/
+    sudo cp -r digital-marketing-website/index.html digital-marketing-website/about.html digital-marketing-website/services.html digital-marketing-website/contact.html digital-marketing-website/support.html digital-marketing-website/assets /var/www/digital-marketing/
+    sudo mkdir -p /var/www/digital-marketing/voice-agent/public
+    sudo cp digital-marketing-website/voice-agent/public/widget.js /var/www/digital-marketing/voice-agent/public/
 
 Set permissions:
 
@@ -62,7 +64,7 @@ Set permissions:
 
 Configure Nginx:
 
-    sudo cp /home/azureuser/digital-marketing-website/nginx/digital-marketing.conf /etc/nginx/sites-available/digital-marketing
+    sudo cp /home/azureuser/digital-marketing-website/nginx-dms.conf /etc/nginx/sites-available/digital-marketing
     sudo ln -sfn /etc/nginx/sites-available/digital-marketing /etc/nginx/sites-enabled/digital-marketing
     sudo rm -f /etc/nginx/sites-enabled/default
     sudo nginx -t

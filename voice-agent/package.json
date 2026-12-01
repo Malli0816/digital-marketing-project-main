@@ -1,0 +1,19 @@
+{
+  "name": "business-voice-agent",
+  "version": "1.0.0",
+  "description": "Voice + chat AI agent for a digital marketing agency website",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "scrape": "node scraper.js",
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.60.0",
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
