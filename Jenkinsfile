@@ -1,16 +1,54 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'maven3'
+    }
+
+    triggers {
+        githubPush()
+    }
+
     environment {
-        IMAGE_NAME = "digital-marketing"
-        CONTAINER_NAME = "digital-marketing-container"
-        PORT = "8081"
+        IMAGE_NAME = 'digital-marketing'
+        CONTAINER_NAME = 'digital-marketing-container'
+        PORT = '8081'
     }
 
     stages {
         stage('Checkout') {
             steps {
                 checkout scm
+            }
+        }
+
+        stage('Build & Test') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+
+        stage('Upload to Nexus') {
+            steps {
+                script {
+                    def pom = readMavenPom file: 'pom.xml'
+
+                    nexusArtifactUploader(
+                        nexusVersion: 'nexus3',
+                        protocol: 'http',
+                        nexusUrl: 'nexus.example.com:8081',
+                        repository: 'maven-releases',
+                        credentialsId: 'nexus-creds',
+                        groupId: pom.groupId,
+                        version: pom.version,
+                        artifacts: [[
+                            artifactId: pom.artifactId,
+                            classifier: '',
+                            file: "target/${pom.build.finalName}.${pom.packaging}",
+                            type: pom.packaging
+                        ]]
+                    )
+                }
             }
         }
 
