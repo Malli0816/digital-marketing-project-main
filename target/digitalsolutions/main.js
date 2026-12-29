@@ -17,20 +17,54 @@
  var hero=document.querySelector('.hero');
  if(hero)hero.addEventListener('mousemove',function(e){var q=hero.getBoundingClientRect(),x=(e.clientX-q.left)/q.width-.5,y=(e.clientY-q.top)/q.height-.5;
   $('.mesh').forEach(function(m,i){var k=i?-50:50;m.style.translate=(x*k)+'px '+(y*k)+'px'})});
+ // Subtle marketing-themed cursor particles, also emitted during page scrolling.
+ var reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reducedMotion){
+  var particleSets={
+   light:['↗','SEO','#','CTR','◎'],
+   dark:['✦','AI','↗','#','◈'],
+   ocean:['≈','SEO','↗','◎','CTR']
+  },activeParticles=[],lastParticleAt=0,lastScrollParticleAt=0,lastPointer=null;
+  function addParticle(x,y){
+   var now=performance.now();
+   if(now-lastParticleAt<48)return;
+   lastParticleAt=now;
+   var theme=document.body.dataset.theme||'light',items=particleSets[theme]||particleSets.light;
+   var particle=document.createElement('span');
+   particle.className='cursor-particle';particle.setAttribute('aria-hidden','true');
+   particle.textContent=items[Math.floor(Math.random()*items.length)];
+   particle.style.left=x+'px';particle.style.top=y+'px';
+   particle.style.setProperty('--particle-drift-x',(Math.random()*48-24)+'px');
+   particle.style.setProperty('--particle-drift-y',(-28-Math.random()*38)+'px');
+   document.body.appendChild(particle);activeParticles.push(particle);
+   if(activeParticles.length>18)activeParticles.shift().remove();
+   particle.addEventListener('animationend',function(){particle.remove();var i=activeParticles.indexOf(particle);if(i!==-1)activeParticles.splice(i,1)},{once:true});
+  }
+  document.addEventListener('pointermove',function(e){
+   if(e.pointerType==='touch')return;
+   lastPointer={x:e.clientX,y:e.clientY};addParticle(e.clientX,e.clientY);
+  },{passive:true});
+  addEventListener('scroll',function(){
+   var now=performance.now();
+   if(lastPointer&&now-lastScrollParticleAt>90){lastScrollParticleAt=now;addParticle(lastPointer.x,lastPointer.y)}
+  },{passive:true});
+ }
 
  // Site-wide theme selector; the selected theme is saved in this browser.
  var themeSelect=document.getElementById('theme-select');
  if(themeSelect){
   var savedTheme='light';
   try{savedTheme=localStorage.getItem('dms-theme')||'light'}catch(e){}
-  if(!['light','dark','ocean'].includes(savedTheme))savedTheme='light';
+  if(['light','dark','ocean'].indexOf(savedTheme)===-1)savedTheme='light';
   function applyTheme(theme){
+   if(['light','dark','ocean'].indexOf(theme)===-1)theme='light';
    document.body.classList.remove('dark-theme','ocean-theme');
    if(theme==='dark')document.body.classList.add('dark-theme');
    if(theme==='ocean')document.body.classList.add('ocean-theme');
+   document.body.dataset.theme=theme;
    themeSelect.value=theme;
-   themeSelect.setAttribute('aria-label','Website theme: '+themeSelect.options[themeSelect.selectedIndex].text);
    document.documentElement.dataset.theme=theme;
+   themeSelect.setAttribute('aria-label','Website theme: '+themeSelect.options[themeSelect.selectedIndex].text);
   }
   applyTheme(savedTheme);
   themeSelect.addEventListener('change',function(){
