@@ -20,6 +20,61 @@
  // Subtle marketing-themed cursor particles, also emitted during page scrolling.
  var reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!reducedMotion){
+  var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),particles=[],marketingLabels=['SEO','CTR','#','↗','◎'];
+  canvas.id='marketing-particles';canvas.setAttribute('aria-hidden','true');
+  document.body.insertBefore(canvas,document.body.firstChild);
+  if(ctx){
+   var canvasWidth=0,canvasHeight=0,lastFrame=0,frameId=0;
+   function resizeParticles(){
+    var ratio=Math.min(window.devicePixelRatio||1,2);
+    canvasWidth=window.innerWidth;canvasHeight=window.innerHeight;
+    canvas.width=Math.round(canvasWidth*ratio);canvas.height=Math.round(canvasHeight*ratio);
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    var count=Math.max(16,Math.min(42,Math.round(canvasWidth/34)));
+    particles=[];
+    for(var i=0;i<count;i++)particles.push({
+     x:Math.random()*canvasWidth,y:Math.random()*canvasHeight,
+     vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,
+     radius:1+Math.random()*1.5,label:i%9===0?marketingLabels[Math.floor(Math.random()*marketingLabels.length)]:null
+    });
+   }
+   function drawParticles(time){
+    if(document.hidden){frameId=0;return}
+    var elapsed=Math.min(time-lastFrame||16,40);lastFrame=time;
+    ctx.clearRect(0,0,canvasWidth,canvasHeight);
+    var color=getComputedStyle(document.body).getPropertyValue('--blue').trim()||'#6d4aff';
+    for(var p=0;p<particles.length;p++){
+     var particle=particles[p];
+     particle.x+=particle.vx*elapsed;particle.y+=particle.vy*elapsed;
+     if(particle.x<0)particle.x=canvasWidth;
+     if(particle.x>canvasWidth)particle.x=0;
+     if(particle.y<0)particle.y=canvasHeight;
+     if(particle.y>canvasHeight)particle.y=0;
+     for(var q=p+1;q<particles.length;q++){
+      var other=particles[q],dx=particle.x-other.x,dy=particle.y-other.y,distance=Math.sqrt(dx*dx+dy*dy);
+      if(distance<130){
+       ctx.globalAlpha=(1-distance/130)*.22;ctx.strokeStyle=color;ctx.lineWidth=1;
+       ctx.beginPath();ctx.moveTo(particle.x,particle.y);ctx.lineTo(other.x,other.y);ctx.stroke();
+      }
+     }
+     ctx.globalAlpha=.6;ctx.fillStyle=color;ctx.beginPath();
+     ctx.arc(particle.x,particle.y,particle.radius,0,Math.PI*2);ctx.fill();
+     if(particle.label){
+      ctx.globalAlpha=.48;ctx.font='600 10px Inter, sans-serif';ctx.fillText(particle.label,particle.x+6,particle.y-5);
+     }
+    }
+    ctx.globalAlpha=1;frameId=requestAnimationFrame(drawParticles);
+   }
+   resizeParticles();
+   frameId=requestAnimationFrame(drawParticles);
+   addEventListener('resize',resizeParticles,{passive:true});
+   document.addEventListener('visibilitychange',function(){
+    if(document.hidden){if(frameId)cancelAnimationFrame(frameId);frameId=0}
+    else if(!frameId){lastFrame=0;frameId=requestAnimationFrame(drawParticles)}
+   });
+  }
+ }
+ if(!reducedMotion){
   var particleSets={
    light:['↗','SEO','#','CTR','◎'],
    dark:['✦','AI','↗','#','◈'],
