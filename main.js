@@ -1,5 +1,9 @@
 (function(){
  var $=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+ var auditBanner=document.createElement('div');
+ auditBanner.id='audit-banner';auditBanner.setAttribute('role','region');auditBanner.setAttribute('aria-label','Free website audit');
+ auditBanner.innerHTML='<span class="audit-banner-message">Free Website Audit</span><a class="audit-banner-cta" href="contact.html">Get yours <span aria-hidden="true">→</span></a>';
+ document.body.insertBefore(auditBanner,document.body.firstChild);
  var bar=document.getElementById('progress'),hd=document.querySelector('header.site'),top=document.getElementById('top');
  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight,y=h.scrollTop||document.body.scrollTop;
   bar.style.width=(max>0?y/max*100:0)+'%';hd.classList.toggle('small',y>20);top.classList.toggle('show',y>500)}
