@@ -384,3 +384,22 @@ footer.site .footer-legal{display:flex;gap:18px;flex-wrap:wrap}
 footer.site .footer-legal a{white-space:nowrap}
 @media(max-width:900px){footer.site .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}}
 @media(max-width:640px){footer.site{padding:50px 0 22px}footer.site .fgrid{grid-template-columns:1fr;gap:26px}footer.site .copy{align-items:flex-start;flex-direction:column}footer.site .footer-legal{gap:10px 16px}}
+
+
+/* Homepage footer: cleaner, quieter three-column layout */
+.home-footer{padding:54px 0 22px!important;background:linear-gradient(135deg,#17152f 0%,#211b43 100%)!important}
+.home-footer .home-footer-main{display:grid;grid-template-columns:1.55fr .8fr 1.35fr;gap:clamp(28px,6vw,86px);padding-bottom:38px}
+.home-footer .home-footer-brand .logo{font-size:1.12rem}
+.home-footer .home-footer-brand p{max-width:38ch;margin-top:18px;color:#c4c1d8;line-height:1.8}
+.home-footer h4{margin:5px 0 17px;color:#fff;font-size:.82rem;letter-spacing:.11em;text-transform:uppercase}
+.home-footer .home-footer-nav,.home-footer .home-footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.home-footer .home-footer-nav a,.home-footer .home-footer-contact a{color:#c4c1d8;font-size:.92rem;line-height:1.55;text-decoration:none;overflow-wrap:anywhere}
+.home-footer .home-footer-nav a:hover,.home-footer .home-footer-contact a:hover{color:#a99aff}
+.home-footer .home-footer-contact>a:last-of-type{color:#fff;font-weight:650;margin-top:3px}
+.home-footer .home-footer-location{margin-top:2px;color:#9692ae;font-size:.85rem}
+.home-footer .home-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.13);padding-top:20px;color:#a9a6bd;font-size:.82rem}
+.home-footer .home-footer-bottom>div{display:flex;gap:22px;flex-wrap:wrap}
+.home-footer .home-footer-bottom a{color:#bdb9d0;text-decoration:none}
+.home-footer .home-footer-bottom a:hover{color:#fff}
+@media(max-width:760px){.home-footer .home-footer-main{grid-template-columns:1fr 1fr;gap:30px}.home-footer .home-footer-brand{grid-column:1/-1}}
+@media(max-width:520px){.home-footer{padding:42px 0 20px!important}.home-footer .home-footer-main{grid-template-columns:1fr;gap:27px;padding-bottom:28px}.home-footer .home-footer-brand{grid-column:auto}.home-footer .home-footer-bottom{align-items:flex-start;flex-direction:column;gap:13px}.home-footer .home-footer-bottom>div{gap:16px}}
