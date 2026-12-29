@@ -17,6 +17,26 @@
  var hero=document.querySelector('.hero');
  if(hero)hero.addEventListener('mousemove',function(e){var q=hero.getBoundingClientRect(),x=(e.clientX-q.left)/q.width-.5,y=(e.clientY-q.top)/q.height-.5;
   $('.mesh').forEach(function(m,i){var k=i?-50:50;m.style.translate=(x*k)+'px '+(y*k)+'px'})});
+
+ // Site-wide light/dark theme toggle; preference is saved in this browser.
+ var themeButton=document.querySelector('.theme-toggle');
+ if(themeButton){
+  var themeIcon=themeButton.querySelector('[aria-hidden="true"]'),themeLabel=themeButton.querySelector('.theme-toggle-label');
+  var savedTheme='light';
+  try{savedTheme=localStorage.getItem('dms-theme')||'light'}catch(e){}
+  function applyTheme(theme){
+   var dark=theme==='dark';document.body.classList.toggle('dark-theme',dark);
+   themeButton.setAttribute('aria-pressed',String(dark));
+   themeButton.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+   if(themeIcon)themeIcon.textContent=dark?'☀️':'🌙';
+   if(themeLabel)themeLabel.textContent=dark?'Light':'Dark';
+  }
+  applyTheme(savedTheme==='dark'?'dark':'light');
+  themeButton.addEventListener('click',function(){
+   var next=document.body.classList.contains('dark-theme')?'light':'dark';
+   applyTheme(next);try{localStorage.setItem('dms-theme',next)}catch(e){}
+  });
+ }
  // mobile menu
  var b=document.querySelector('.burger'),n=document.querySelector('nav');
  var serviceItem=document.querySelector('.has-sub'),serviceToggle=serviceItem&&serviceItem.querySelector('.services-toggle');
