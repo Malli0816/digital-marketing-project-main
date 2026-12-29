@@ -156,6 +156,7 @@ textarea{min-height:130px;resize:vertical}
 footer.site{background:#071633;color:#a9b8d3;padding:70px 0 26px}
 .fgrid{display:grid;grid-template-columns:1.7fr 1fr 1.2fr 1.5fr;gap:38px}
 footer h4{color:#fff;margin-bottom:14px}footer li{margin:9px 0;font-size:.95rem}footer a:hover{color:#fff}
+footer address{font-style:normal}
 footer .logo{color:#fff}footer p{color:#a9b8d3;margin-top:14px;font-size:.95rem}
 .socials{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.socials a{padding:7px 14px;border-radius:8px;background:rgba(255,255,255,.08);font-size:.88rem;font-weight:600;transition:.2s}.socials a:hover{background:var(--blue);color:#fff}
 .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
