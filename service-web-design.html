@@ -16,7 +16,7 @@
 <li><a href="projects.html" >Projects</a></li>
 <li><a href="contact.html" >Contact us</a></li></ul></nav>
 <a class="btn sm" href="contact.html">Get a free audit</a>
-<button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">🌙</span><span class="theme-toggle-label">Dark</span></button>
+<div class="theme-picker"><label for="theme-select" hidden>Website theme</label><select id="theme-select" aria-label="Website theme"><option value="light">Light</option><option value="dark">Dark</option><option value="ocean">Ocean</option></select></div>
 <button class="burger" aria-label="Menu" aria-expanded="false">☰</button></div></header>
 <main>
 <section class="pagehero visual-hero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / Website Design and Development</div><h1>🌐 Website Design and Development</h1><p class="lead">Launch a fast, modern website that builds trust and turns visitors into enquiries.</p><div class="service-purchase"><p class="service-price">₹35,000 <small>/ project</small></p><button class="btn sm service-cart" type="button" data-add-to-cart data-service-id="web-design" data-service-name="Website Design and Development" data-price="35000" data-unit="project" data-price-label="₹35,000/project">Add to cart</button></div><div class="row"><a class="btn" href="contact.html">Get a free audit</a><a class="btn wa" href="https://wa.me/916281312546" target="_blank" rel="noopener">💬 WhatsApp us</a></div></div></section>
@@ -31,12 +31,35 @@
 <section class="alt"><div class="wrap"><div class="head c"><span class="eyebrow">Related</span><h2>You may also need</h2></div><div class="grid"><a class="card rv" href="service-seo.html"><div class="ico">🔍</div><h3>SEO</h3><p>Rank higher on Google.</p><span class="more">Explore &rarr;</span></a><a class="card rv" href="service-social-media.html"><div class="ico">📱</div><h3>Social Media Marketing</h3><p>Grow your audience.</p><span class="more">Explore &rarr;</span></a><a class="card rv" href="service-paid-ads.html"><div class="ico">🎯</div><h3>Paid Ads (Google and Meta)</h3><p>Leads from day one.</p><span class="more">Explore &rarr;</span></a></div></div></section>
 <section style="padding-top:20px"><div class="wrap"><div class="cta rv z"><h2>Ready to grow your business?</h2><p>Share your goal and get a free audit with a clear action plan within one working day.</p><div class="row"><a class="btn white" href="contact.html">Book a free strategy call</a><a class="btn line" href="https://wa.me/916281312546" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></div></div></div></section>
 </main>
-<footer class="site"><div class="wrap"><div class="fgrid">
-<div class="footer-brand"><a class="logo" href="index.html" aria-label="Digimarketing Solutions home"><i>D</i><span>Digimarketing<b>solutions</b></span></a><p>Practical, performance-focused digital marketing to help businesses build visibility, reach the right audience and grow with confidence.</p><a class="footer-cta" href="contact.html">Let’s grow your business <span aria-hidden="true">↗</span></a><div class="socials" aria-label="Social media links"><a href="https://instagram.com/digimarketingsolutions.in" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://facebook.com/digimarketingsolutions.in" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://youtube.com/@digimarketingsolutions.in" target="_blank" rel="noopener noreferrer">YouTube</a></div></div>
-<div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="services.html">All services</a></li><li><a href="projects.html">Our work</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-<div><h4>Our services</h4><ul><li><a href="service-seo.html">SEO and Local SEO</a></li><li><a href="service-social-media.html">Social Media Marketing</a></li><li><a href="service-paid-ads.html">Google and Meta Ads</a></li><li><a href="service-content-marketing.html">Content Marketing</a></li><li><a href="service-web-design.html">Website Design</a></li><li><a href="service-video-editing.html">Video and AI Production</a></li></ul></div>
-<div><h4>Get in touch</h4><ul class="footer-contact"><li><span aria-hidden="true">☎</span><a href="tel:+916281312546">+91 62813 12546</a></li><li><span aria-hidden="true">✉</span><a href="mailto:digimarketingsolutions16@gmail.com">digimarketingsolutions16@gmail.com</a></li><li><span aria-hidden="true">⌖</span><span>Hyderabad, Telangana, India</span></li><li><span aria-hidden="true">↗</span><a href="https://wa.me/916281312546" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></li></ul></div>
-</div><div class="copy"><span>© <script>document.write(new Date().getFullYear())</script> Digi Marketing Solutions. All rights reserved.</span><span class="footer-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a></span></div></div></footer>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Digimarketing Solutions home"><i>D</i><span>Digimarketing<b>solutions</b></span></a>
+        <p>Practical, performance-focused digital marketing to help businesses build visibility, reach the right audience and grow with confidence.</p>
+        <a class="footer-cta" href="contact.html">Let’s grow your business <span aria-hidden="true">↗</span></a>
+        <div class="socials" aria-label="Social media links">
+          <a href="https://instagram.com/digimarketingsolutions.in" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://facebook.com/digimarketingsolutions.in" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://youtube.com/@digimarketingsolutions.in" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
+      <nav aria-label="Explore">
+        <h4>Explore</h4>
+        <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="services.html">All services</a></li><li><a href="projects.html">Our work</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </nav>
+      <nav aria-label="Services">
+        <h4>Our services</h4>
+        <ul><li><a href="service-seo.html">SEO and Local SEO</a></li><li><a href="service-social-media.html">Social Media Marketing</a></li><li><a href="service-paid-ads.html">Google and Meta Ads</a></li><li><a href="service-content-marketing.html">Content Marketing</a></li><li><a href="service-web-design.html">Website Design</a></li><li><a href="service-video-editing.html">Video and AI Production</a></li></ul>
+      </nav>
+      <div>
+        <h4>Get in touch</h4>
+        <address class="footer-contact"><ul><li><span aria-hidden="true">☎</span><a href="tel:+916281312546">+91 62813 12546</a></li><li><span aria-hidden="true">✉</span><a href="mailto:digimarketingsolutions16@gmail.com">digimarketingsolutions16@gmail.com</a></li><li><span aria-hidden="true">⌖</span><span>Hyderabad, Telangana, India</span></li><li><span aria-hidden="true">↗</span><a href="https://wa.me/916281312546" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></li></ul></address>
+      </div>
+    </div>
+    <div class="copy"><span>&copy; 2026 Digi Marketing Solutions. All rights reserved.</span><span class="footer-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a></span></div>
+  </div>
+</footer>
 <a class="waf" href="https://wa.me/916281312546?text=Hi%20Digimarketingsolutions%2C%20I%20want%20to%20know%20more%20about%20your%20services" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
 <button id="top" aria-label="Back to top">↑</button>
 <script src="main.js"></script><script src="chat.js"></script><script src="cart.js"></script></body></html>

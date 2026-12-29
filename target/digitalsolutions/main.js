@@ -17,6 +17,27 @@
  var hero=document.querySelector('.hero');
  if(hero)hero.addEventListener('mousemove',function(e){var q=hero.getBoundingClientRect(),x=(e.clientX-q.left)/q.width-.5,y=(e.clientY-q.top)/q.height-.5;
   $('.mesh').forEach(function(m,i){var k=i?-50:50;m.style.translate=(x*k)+'px '+(y*k)+'px'})});
+
+ // Site-wide theme selector; the selected theme is saved in this browser.
+ var themeSelect=document.getElementById('theme-select');
+ if(themeSelect){
+  var savedTheme='light';
+  try{savedTheme=localStorage.getItem('dms-theme')||'light'}catch(e){}
+  if(!['light','dark','ocean'].includes(savedTheme))savedTheme='light';
+  function applyTheme(theme){
+   document.body.classList.remove('dark-theme','ocean-theme');
+   if(theme==='dark')document.body.classList.add('dark-theme');
+   if(theme==='ocean')document.body.classList.add('ocean-theme');
+   themeSelect.value=theme;
+   themeSelect.setAttribute('aria-label','Website theme: '+themeSelect.options[themeSelect.selectedIndex].text);
+   document.documentElement.dataset.theme=theme;
+  }
+  applyTheme(savedTheme);
+  themeSelect.addEventListener('change',function(){
+   applyTheme(themeSelect.value);
+   try{localStorage.setItem('dms-theme',themeSelect.value)}catch(e){}
+  });
+ }
  // mobile menu
  var b=document.querySelector('.burger'),n=document.querySelector('nav');
  var serviceItem=document.querySelector('.has-sub'),serviceToggle=serviceItem&&serviceItem.querySelector('.services-toggle');

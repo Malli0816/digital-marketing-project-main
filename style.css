@@ -288,6 +288,25 @@ footer .logo{color:#fff}footer p{color:#a9b8d3;margin-top:14px;font-size:.95rem}
  .kpi em{font-size:.72rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* Three-theme selector */
+.theme-picker{display:flex;align-items:center;flex:none}
+.theme-picker select{height:38px;padding:0 34px 0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font:700 .82rem 'Inter',Arial,sans-serif;cursor:pointer}
+.theme-picker select:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+body.dark-theme .theme-picker select{background:#28243b;color:#f1efff;border-color:#494260}
+body.ocean-theme{--navy:#12304a;--blue:#087e8b;--blue2:#51b7c2;--sky:#e7f6f7;--ink:#18384d;--muted:#5d7280;--line:#d4e7e9;--alt:#eff8f8;--teal:#0aa89a;--sh:0 14px 34px rgba(8,126,139,.12);background:#fbfdfd}
+body.ocean-theme .logo i{background:linear-gradient(145deg,#087e8b,#155d75)}
+body.ocean-theme .hero,body.ocean-theme .pagehero{background-color:#eaf7f7}
+body.ocean-theme .hero{background-image:linear-gradient(90deg,rgba(234,247,247,.98) 0%,rgba(234,247,247,.88) 48%,rgba(234,247,247,.35) 100%),url("assets/marketing-growth.svg")}
+body.ocean-theme .pagehero{background:linear-gradient(180deg,#e9f7f7,#fbfdfd)}
+body.ocean-theme .navy,body.ocean-theme footer.site,body.ocean-theme .home-footer{background:linear-gradient(135deg,#12304a,#087e8b)!important}
+body.ocean-theme .cta{background:linear-gradient(120deg,#087e8b,#155d75 55%,#12304a)}
+body.ocean-theme .btn{background:#087e8b;border-color:#087e8b}
+body.ocean-theme .btn:hover{background:#065f68;border-color:#065f68}
+body.ocean-theme .theme-picker select{background:#effafa;color:#12304a;border-color:#b9dfe1}
+body.ocean-theme nav>ul>li>a:hover,body.ocean-theme nav>ul>li>a.on{color:#087e8b;background:#e7f6f7}
+@media(max-width:1040px){.theme-picker{margin-left:auto}}
+@media(max-width:640px){.theme-picker select{width:42px;padding:0;color:transparent;background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%)!important;background-position:calc(100% - 16px) 16px,calc(100% - 11px) 16px;background-size:5px 5px;background-repeat:no-repeat}}
 .offer-open{overflow:hidden}
 .offer-overlay{position:fixed;inset:0;z-index:600;display:grid;place-items:center;padding:20px;background:rgba(5,18,42,.66);backdrop-filter:blur(5px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
 .offer-overlay.is-open{opacity:1;visibility:visible;pointer-events:auto}
@@ -379,6 +398,7 @@ footer.site .socials a:hover{background:#6d4aff;color:#fff}
 footer.site .footer-contact li{display:flex;align-items:flex-start;gap:10px}
 footer.site .footer-contact li>span:first-child{width:18px;flex:none;color:#a99aff;font-weight:700}
 footer.site .footer-contact li>span:last-child{color:#c4c1d8}
+footer.site address{font-style:normal}
 footer.site .copy{border-color:rgba(255,255,255,.12);color:#a9a6bd}
 footer.site .footer-legal{display:flex;gap:18px;flex-wrap:wrap}
 footer.site .footer-legal a{white-space:nowrap}

@@ -18,23 +18,24 @@
  if(hero)hero.addEventListener('mousemove',function(e){var q=hero.getBoundingClientRect(),x=(e.clientX-q.left)/q.width-.5,y=(e.clientY-q.top)/q.height-.5;
   $('.mesh').forEach(function(m,i){var k=i?-50:50;m.style.translate=(x*k)+'px '+(y*k)+'px'})});
 
- // Site-wide light/dark theme toggle; preference is saved in this browser.
- var themeButton=document.querySelector('.theme-toggle');
- if(themeButton){
-  var themeIcon=themeButton.querySelector('[aria-hidden="true"]'),themeLabel=themeButton.querySelector('.theme-toggle-label');
+ // Site-wide theme selector; the selected theme is saved in this browser.
+ var themeSelect=document.getElementById('theme-select');
+ if(themeSelect){
   var savedTheme='light';
   try{savedTheme=localStorage.getItem('dms-theme')||'light'}catch(e){}
+  if(!['light','dark','ocean'].includes(savedTheme))savedTheme='light';
   function applyTheme(theme){
-   var dark=theme==='dark';document.body.classList.toggle('dark-theme',dark);
-   themeButton.setAttribute('aria-pressed',String(dark));
-   themeButton.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
-   if(themeIcon)themeIcon.textContent=dark?'☀️':'🌙';
-   if(themeLabel)themeLabel.textContent=dark?'Light':'Dark';
+   document.body.classList.remove('dark-theme','ocean-theme');
+   if(theme==='dark')document.body.classList.add('dark-theme');
+   if(theme==='ocean')document.body.classList.add('ocean-theme');
+   themeSelect.value=theme;
+   themeSelect.setAttribute('aria-label','Website theme: '+themeSelect.options[themeSelect.selectedIndex].text);
+   document.documentElement.dataset.theme=theme;
   }
-  applyTheme(savedTheme==='dark'?'dark':'light');
-  themeButton.addEventListener('click',function(){
-   var next=document.body.classList.contains('dark-theme')?'light':'dark';
-   applyTheme(next);try{localStorage.setItem('dms-theme',next)}catch(e){}
+  applyTheme(savedTheme);
+  themeSelect.addEventListener('change',function(){
+   applyTheme(themeSelect.value);
+   try{localStorage.setItem('dms-theme',themeSelect.value)}catch(e){}
   });
  }
  // mobile menu
