@@ -16,11 +16,13 @@ section{padding:84px 0}.alt{background:var(--alt)}
 .topbar{position:relative;z-index:2;background:#f7f9fc;color:var(--muted);font-size:.8rem;border-bottom:1px solid var(--line)}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:38px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
 .topbar a{transition:color .2s}.topbar a:hover{color:var(--blue)}.topbar span{margin-right:22px}.topbar .soc a{margin-left:18px}
-#audit-banner{position:sticky;top:0;z-index:320;height:46px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 14px;background:linear-gradient(100deg,#5232c9,#0b5fff 58%,#087e8b);color:#fff;font-size:.84rem;font-weight:700;letter-spacing:.015em}
-.audit-banner-cta{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:1px solid rgba(255,255,255,.58);border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:.78rem;line-height:1.35;transition:background .2s,transform .2s}
-.audit-banner-cta:hover{background:rgba(255,255,255,.28);transform:translateY(-1px)}
+#audit-banner{position:sticky;top:0;z-index:320;height:52px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 16px;overflow:hidden;background:radial-gradient(ellipse at 18% 0%,rgba(173,112,255,.42),transparent 36%),radial-gradient(ellipse at 84% 100%,rgba(34,211,198,.22),transparent 34%),linear-gradient(110deg,#17132f 0%,#35205f 48%,#102c59 100%);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px rgba(255,255,255,.12);color:#fff;font-size:.84rem;font-weight:700;letter-spacing:.015em}
+.audit-banner-mark{display:grid;place-items:center;width:29px;height:29px;flex:none;border:1px solid rgba(255,255,255,.65);border-radius:9px;background:linear-gradient(145deg,#fff0ad,#ffb84d);box-shadow:0 3px 14px rgba(255,184,77,.28);color:#4b286d;font-size:1rem}
+.audit-banner-message{color:#fff}
+.audit-banner-cta{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px solid rgba(255,255,255,.62);border-radius:999px;background:linear-gradient(120deg,#fff0b0,#ffc45e);box-shadow:0 4px 14px rgba(0,0,0,.2);color:#261746;font-size:.76rem;font-weight:800;line-height:1.35;transition:box-shadow .2s,transform .2s}
+.audit-banner-cta:hover{box-shadow:0 6px 18px rgba(255,196,94,.32);transform:translateY(-1px)}
 .audit-banner-cta:focus-visible{outline:2px solid #fff;outline-offset:2px}
-header.site{position:sticky;top:46px;z-index:300;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(227,232,240,.9);transition:box-shadow .3s}
+header.site{position:sticky;top:52px;z-index:300;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(227,232,240,.9);transition:box-shadow .3s}
 header.site.small{box-shadow:0 10px 28px rgba(10,31,68,.08)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:28px;flex-wrap:nowrap}
 .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.12rem;letter-spacing:-.035em;color:var(--navy);white-space:nowrap;flex:none}
@@ -300,6 +302,12 @@ footer .logo{color:#fff}footer p{color:#a9b8d3;margin-top:14px;font-size:.95rem}
  .logo{font-size:.92rem}
  .btn{padding:10px 14px}
  .kpi em{font-size:.72rem}
+}
+@media(max-width:420px){
+ #audit-banner{gap:8px;padding:0 10px}
+ .audit-banner-mark{display:none}
+ .audit-banner-message{font-size:.72rem}
+ .audit-banner-cta{gap:5px;padding:5px 9px;font-size:.68rem}
 }
 @media(prefers-reduced-motion:reduce){
  .trust-marquee{overflow:visible;mask-image:none}
