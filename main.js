@@ -82,7 +82,9 @@
   var particleSets={
    light:['↗','SEO','#','CTR','◎'],
    dark:['✦','AI','↗','#','◈'],
-   ocean:['≈','SEO','↗','◎','CTR']
+   ocean:['≈','SEO','↗','◎','CTR'],
+   emerald:['✦','SEO','♧','↗','CTR'],
+   sunset:['✦','↗','CTR','SEO','✺']
   },activeParticles=[],lastParticleAt=0,lastScrollParticleAt=0,lastPointer=null;
   function addParticle(x,y){
    var now=performance.now();
@@ -112,14 +114,14 @@
  // Site-wide theme selector; the selected theme is saved in this browser.
  var themeSelect=document.getElementById('theme-select');
  if(themeSelect){
+  var themes=['light','dark','ocean','emerald','sunset'];
   var savedTheme='light';
   try{savedTheme=localStorage.getItem('dms-theme')||'light'}catch(e){}
-  if(['light','dark','ocean'].indexOf(savedTheme)===-1)savedTheme='light';
+  if(themes.indexOf(savedTheme)===-1)savedTheme='light';
   function applyTheme(theme){
-   if(['light','dark','ocean'].indexOf(theme)===-1)theme='light';
-   document.body.classList.remove('dark-theme','ocean-theme');
-   if(theme==='dark')document.body.classList.add('dark-theme');
-   if(theme==='ocean')document.body.classList.add('ocean-theme');
+   if(themes.indexOf(theme)===-1)theme='light';
+   document.body.classList.remove('dark-theme','ocean-theme','emerald-theme','sunset-theme');
+   if(theme!=='light')document.body.classList.add(theme+'-theme');
    document.body.dataset.theme=theme;
    themeSelect.value=theme;
    document.documentElement.dataset.theme=theme;
