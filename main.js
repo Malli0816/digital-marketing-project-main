@@ -24,7 +24,7 @@
  // Subtle marketing-themed cursor particles, also emitted during page scrolling.
  var reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!reducedMotion){
-  var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),particles=[],marketingLabels=['SEO','CTR','#','↗','◎'];
+  var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),particles=[],marketingLabels=['ADS','AI','↗','✉','♥','◎','SEO','CTR','📈','📱'];
   canvas.id='marketing-particles';canvas.setAttribute('aria-hidden','true');
   document.body.insertBefore(canvas,document.body.firstChild);
   if(ctx){
@@ -39,7 +39,7 @@
     for(var i=0;i<count;i++)particles.push({
      x:Math.random()*canvasWidth,y:Math.random()*canvasHeight,
      vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,
-     radius:1+Math.random()*1.5,label:i%9===0?marketingLabels[Math.floor(Math.random()*marketingLabels.length)]:null
+     radius:1+Math.random()*1.5,label:i%6===0?marketingLabels[Math.floor(Math.random()*marketingLabels.length)]:null
     });
    }
    function drawParticles(time){
@@ -80,11 +80,11 @@
  }
  if(!reducedMotion){
   var particleSets={
-   light:['↗','SEO','#','CTR','◎'],
-   dark:['✦','AI','↗','#','◈'],
-   ocean:['≈','SEO','↗','◎','CTR'],
-   emerald:['✦','SEO','♧','↗','CTR'],
-   sunset:['✦','↗','CTR','SEO','✺']
+   light:['📣','🤖','📈','✉','📱','📸','ADS','AI','↗','SEO','CTR','💬'],
+   dark:['🤖','📊','📈','✉','📱','📸','ADS','AI','↗','✦','💬','♥'],
+   ocean:['🤖','📊','📈','✉','📱','📸','ADS','AI','≈','↗','💬','◎'],
+   emerald:['📣','🤖','📈','✉','📱','📸','ADS','AI','♧','↗','💬','♥'],
+   sunset:['📣','🤖','📈','✉','📱','📸','ADS','AI','✺','↗','💬','◎']
   },activeParticles=[],lastParticleAt=0,lastScrollParticleAt=0,lastPointer=null;
   function addParticle(x,y){
    var now=performance.now();

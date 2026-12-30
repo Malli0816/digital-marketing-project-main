@@ -87,6 +87,21 @@ body.ocean-theme #marketing-particles{opacity:.32}
 .card:before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(11,95,255,.11),transparent 62%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover{box-shadow:var(--sh);border-color:#c5d6fb}.card:hover:before{opacity:1}
 .ico{width:54px;height:54px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:1.65rem;margin-bottom:16px;transition:transform .25s}
+@keyframes card-icon-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes card-float{0%,100%{box-shadow:0 8px 22px rgba(10,31,68,.06)}50%{box-shadow:0 14px 32px rgba(10,31,68,.14)}}
+@keyframes button-float{0%,100%{box-shadow:0 4px 12px rgba(10,31,68,.08)}50%{box-shadow:0 8px 20px rgba(10,31,68,.16)}}
+.card .ico{animation:card-icon-float 5.4s ease-in-out infinite}
+.card:nth-child(3n+2) .ico{animation-delay:-1.8s}
+.card:nth-child(3n) .ico{animation-delay:-3.6s}
+@media(prefers-reduced-motion:no-preference){
+ .card{animation:card-float 7.2s ease-in-out infinite}
+ .card:nth-child(3n+2){animation-delay:-2.4s}
+ .card:nth-child(3n){animation-delay:-4.8s}
+ .btn:not(.ghost):not(.line){animation:button-float 8s ease-in-out infinite}
+ .btn:not(.ghost):not(.line):nth-of-type(3n+2){animation-delay:-2.6s}
+ .btn:not(.ghost):not(.line):nth-of-type(3n){animation-delay:-5.2s}
+}
+.card:hover,.card:focus-visible,.btn:hover,.btn:focus-visible{animation:none}
 .card p{margin-top:8px;font-size:.96rem}
 .more{display:inline-block;margin-top:14px;font-weight:700;color:var(--blue);font-size:.93rem}.card:hover .more{letter-spacing:.02em}
 .service-card{display:flex;flex-direction:column;align-items:flex-start;min-height:100%}
@@ -568,9 +583,9 @@ body.emerald-theme .topbar,body.sunset-theme .topbar{background:var(--alt);color
 body.emerald-theme header.site,body.sunset-theme header.site{background:rgba(255,255,255,.94);border-color:var(--line)}
 body.emerald-theme .logo i{background:linear-gradient(145deg,#20a875,#075c46);box-shadow:0 6px 16px rgba(8,127,91,.24)}
 body.sunset-theme .logo i{background:linear-gradient(145deg,#e8844a,#a72e52);box-shadow:0 6px 16px rgba(189,63,86,.24)}
-body.emerald-theme nav>ul>li>a,body.sunset-theme nav>ul>li>a{color:var(--ink)}
-body.emerald-theme nav>ul>li>a:hover,body.emerald-theme nav>ul>li>a.on{color:#087f5b;background:#e5f6ed}
-body.sunset-theme nav>ul>li>a:hover,body.sunset-theme nav>ul>li>a.on{color:#a52f49;background:#fff0e5}
+body.emerald-theme header.site nav>ul>li>a,body.sunset-theme header.site nav>ul>li>a{color:var(--ink)}
+body.emerald-theme header.site nav>ul>li>a:hover,body.emerald-theme header.site nav>ul>li>a.on{color:#087f5b;background:#e5f6ed}
+body.sunset-theme header.site nav>ul>li>a:hover,body.sunset-theme header.site nav>ul>li>a.on{color:#a52f49;background:#fff0e5}
 body.emerald-theme h1,body.emerald-theme h2,body.emerald-theme h3,body.emerald-theme h4,body.sunset-theme h1,body.sunset-theme h2,body.sunset-theme h3,body.sunset-theme h4{color:var(--navy)}
 body.emerald-theme .hero{background-color:#eaf8ef;background-image:linear-gradient(90deg,rgba(234,248,239,.98) 0%,rgba(234,248,239,.89) 48%,rgba(234,248,239,.35) 100%),url("assets/marketing-growth.svg")}
 body.sunset-theme .hero{background-color:#fff1e8;background-image:linear-gradient(90deg,rgba(255,241,232,.98) 0%,rgba(255,241,232,.9) 48%,rgba(255,241,232,.38) 100%),url("assets/marketing-growth.svg")}
@@ -625,4 +640,12 @@ body.emerald-theme .offer-contact .offer-whatsapp{background:#eaf7ef;color:#176b
 body.sunset-theme .offer-contact .offer-whatsapp{background:#fff1e8;color:#9e4735}
 body.emerald-theme .cursor-particle{color:#087f5b;text-shadow:0 2px 10px rgba(8,127,91,.35)}
 body.sunset-theme .cursor-particle{color:#bd3f56;text-shadow:0 2px 10px rgba(189,63,86,.35)}
+footer.site .logo b,.home-footer .logo b{color:#b8aaff}
+body.dark-theme footer.site .logo b,body.dark-theme .home-footer .logo b{color:#c3b9ff}
+body.ocean-theme footer.site .logo b,body.ocean-theme .home-footer .logo b{color:#9fe8dc}
+body.emerald-theme footer.site .logo b,body.emerald-theme .home-footer .logo b{color:#8ee0b6}
+body.sunset-theme footer.site .logo b,body.sunset-theme .home-footer .logo b{color:#ffd09a}
+body.emerald-theme footer.site h4,body.emerald-theme .home-footer h4,body.sunset-theme footer.site h4,body.sunset-theme .home-footer h4{color:#fff}
+body.emerald-theme footer.site .footer-contact li>span:first-child,body.emerald-theme .home-footer .home-footer-location{color:#8ee0b6}
+body.sunset-theme footer.site .footer-contact li>span:first-child,body.sunset-theme .home-footer .home-footer-location{color:#ffd09a}
 @media(max-width:1040px){body.emerald-theme .nav nav,body.sunset-theme .nav nav{background:#fff}}
