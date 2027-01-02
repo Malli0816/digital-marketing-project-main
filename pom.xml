@@ -6,7 +6,7 @@
 
     <groupId>com.digimarketing</groupId>
     <artifactId>digital-marketing-project</artifactId>
-    <version>1.0.7</version>
+    <version>1.0.8</version>
     <packaging>war</packaging>
 
     <properties>
